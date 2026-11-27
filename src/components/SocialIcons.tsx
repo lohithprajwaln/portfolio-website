@@ -11,26 +11,49 @@ import HoverLinks from "./HoverLinks";
 
 const SocialIcons = () => {
   useEffect(() => {
-    const social = document.getElementById("social") as HTMLElement;
+    const social = document.getElementById("social") as HTMLElement | null;
+    if (!social) return;
+
+    const cleanups: Array<() => void> = [];
 
     social.querySelectorAll("span").forEach((item) => {
       const elem = item as HTMLElement;
       const link = elem.querySelector("a") as HTMLElement;
 
-      const rect = elem.getBoundingClientRect();
+      let rect = elem.getBoundingClientRect();
       let mouseX = rect.width / 2;
       let mouseY = rect.height / 2;
-      let currentX = 0;
-      let currentY = 0;
+      let currentX = mouseX;
+      let currentY = mouseY;
+      let rafId = 0;
+      let active = false;
 
       const updatePosition = () => {
-        currentX += (mouseX - currentX) * 0.1;
-        currentY += (mouseY - currentY) * 0.1;
+        const dx = mouseX - currentX;
+        const dy = mouseY - currentY;
+        currentX += dx * 0.1;
+        currentY += dy * 0.1;
 
         link.style.setProperty("--siLeft", `${currentX}px`);
         link.style.setProperty("--siTop", `${currentY}px`);
 
-        requestAnimationFrame(updatePosition);
+        if (Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15) {
+          currentX = mouseX;
+          currentY = mouseY;
+          link.style.setProperty("--siLeft", `${currentX}px`);
+          link.style.setProperty("--siTop", `${currentY}px`);
+          active = false;
+          rafId = 0;
+          return;
+        }
+        rafId = requestAnimationFrame(updatePosition);
+      };
+
+      const startLoop = () => {
+        if (!active) {
+          active = true;
+          rafId = requestAnimationFrame(updatePosition);
+        }
       };
 
       const onMouseMove = (e: MouseEvent) => {
@@ -44,38 +67,76 @@ const SocialIcons = () => {
           mouseX = rect.width / 2;
           mouseY = rect.height / 2;
         }
+        startLoop();
       };
 
-      document.addEventListener("mousemove", onMouseMove);
+      const onMouseLeave = () => {
+        mouseX = rect.width / 2;
+        mouseY = rect.height / 2;
+        startLoop();
+      };
 
-      updatePosition();
+      const onResize = () => {
+        rect = elem.getBoundingClientRect();
+      };
 
-      return () => {
+      elem.addEventListener("mousemove", onMouseMove);
+      elem.addEventListener("mouseleave", onMouseLeave);
+      window.addEventListener("resize", onResize);
+
+      cleanups.push(() => {
+        cancelAnimationFrame(rafId);
         elem.removeEventListener("mousemove", onMouseMove);
-      };
+        elem.removeEventListener("mouseleave", onMouseLeave);
+        window.removeEventListener("resize", onResize);
+      });
     });
+
+    return () => {
+      cleanups.forEach((cleanup) => cleanup());
+    };
   }, []);
 
   return (
     <div className="icons-section">
       <div className="social-icons" data-cursor="icons" id="social">
         <span>
-          <a href="https://github.com" target="_blank">
+          <a
+            href="https://github.com/lohithprajwaln"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
             <FaGithub />
           </a>
         </span>
         <span>
-          <a href="https://www.linkedin.com" target="_blank">
+          <a
+            href="https://www.linkedin.com/in/lohith-n-a46938442/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
             <FaLinkedinIn />
           </a>
         </span>
         <span>
-          <a href="https://x.com" target="_blank">
+          <a
+            href="https://x.com/lohith_prajwal0"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+          >
             <FaXTwitter />
           </a>
         </span>
         <span>
-          <a href="https://www.instagram.com" target="_blank">
+          <a
+            href="https://www.instagram.com/lohith_prajwal?gwpx=MXN1dmNqMzM2cHpoNA=="
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
             <FaInstagram />
           </a>
         </span>

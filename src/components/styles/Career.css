@@ -48,21 +48,25 @@
 }
 .career-info-in {
   display: flex;
-  width: 40%;
+  width: 44%;
   justify-content: space-between;
-  gap: 50px;
+  align-items: flex-start;
+  gap: 24px;
 }
 .career-info h3 {
-  font-size: 48px;
+  font-size: 28px;
   margin: 0;
   font-weight: 500;
-  line-height: 45px;
+  line-height: 34px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: right;
 }
 
 .career-info h4 {
-  font-size: 33px;
-  line-height: 30px;
-  letter-spacing: 0.8px;
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: 0.6px;
   font-weight: 500;
   margin: 0;
 }
@@ -98,27 +102,19 @@
   width: 10px;
   height: 10px;
   border-radius: 50px;
-  box-shadow: 0px 0px 5px 2px #d29bff, 0px 0px 15px 8px #d097ff,
-    0px 0px 110px 20px #f2c0ff;
-  animation: timeline 0.8s linear infinite forwards;
+  box-shadow: 0px 0px 8px 2px #d29bff, 0px 0px 24px 6px rgba(208, 151, 255, 0.55);
+  animation: timeline 1s ease-in-out infinite alternate;
+  will-change: opacity, transform;
 }
 
 @keyframes timeline {
-  10%,
-  20%,
-  50%,
-  70%,
-  90% {
-    box-shadow: 0px 0px 5px 2px #d29bff;
+  0% {
+    opacity: 0.6;
+    transform: translate(-50%, 50%) scale(0.92);
   }
-  10%,
-  30%,
-  0%,
-  100%,
-  64%,
-  80% {
-    box-shadow: 0px 0px 5px 2px #d29bff, 0px 0px 15px 5px #d097ff,
-      0px 0px 110px 20px #f2c0ff;
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 50%) scale(1.12);
   }
 }
 @keyframes timeline2 {
@@ -136,15 +132,15 @@
     line-height: 50px;
   }
   .career-info h4 {
-    font-size: 22px;
-    line-height: 24px;
-    width: 180px;
+    font-size: 21px;
+    line-height: 25px;
   }
   .career-info h5 {
-    font-size: 17px;
+    font-size: 16px;
   }
   .career-info h3 {
-    font-size: 40px;
+    font-size: 22px;
+    line-height: 28px;
   }
   .career-info-box p {
     font-size: 14px;
@@ -196,10 +192,17 @@
     margin-top: 0px;
   }
   .career-info-in {
-    gap: 0px;
+    flex-direction: column;
+    gap: 6px;
   }
   .career-info h3 {
-    font-size: 33px;
+    font-size: 20px;
+    line-height: 24px;
+    text-align: left;
+  }
+  .career-info h4 {
+    font-size: 19px;
+    line-height: 24px;
   }
   .career-info-in,
   .career-info-box p {

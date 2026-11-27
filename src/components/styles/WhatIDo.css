@@ -18,6 +18,9 @@
   position: relative;
   z-index: 9;
 }
+.what-mobile-profile {
+  display: none;
+}
 .what-box h2 {
   font-size: calc(4vw + 25px);
   line-height: calc(4vw + 20px);
@@ -249,10 +252,11 @@
     margin-right: 20%;
   }
   .what-box-in {
-    height: 400px;
+    height: 460px;
+    margin-left: 50px;
   }
   .what-content h3 {
-    font-size: 28px;
+    font-size: 26px;
   }
   .what-content {
     padding: 30px;
@@ -316,17 +320,38 @@
 @media only screen and (max-width: 900px) {
   .whatIDO {
     flex-direction: column;
+    gap: 28px;
   }
   .what-box h2 {
-    margin: 50px 0;
-    font-size: 55px;
-    line-height: 53px;
+    margin: 30px 0 0;
+    font-size: 50px;
+    line-height: 48px;
   }
   .what-box:first-child {
     justify-content: left;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .what-mobile-profile {
+    display: block;
+    width: clamp(160px, 40vw, 220px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(194, 164, 255, 0.55);
+    box-shadow: 0 0 30px rgba(194, 164, 255, 0.25);
+  }
+  .what-mobile-profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 42% 48%;
+    display: block;
   }
   .what-box:last-child {
-    height: 500px;
+    height: auto;
+    min-height: 460px;
   }
   .what-box {
     width: 500px;

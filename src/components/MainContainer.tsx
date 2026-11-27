@@ -8,6 +8,7 @@ import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
+import { coreStack } from "./techStackData";
 import setSplitText from "./utils/splitText";
 
 const TechStack = lazy(() => import("./TechStack"));
@@ -18,16 +19,20 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   );
 
   useEffect(() => {
+    let lastWidth = window.innerWidth;
+    setSplitText();
     const resizeHandler = () => {
-      setSplitText();
+      if (window.innerWidth !== lastWidth) {
+        lastWidth = window.innerWidth;
+        setSplitText();
+      }
       setIsDesktopView(window.innerWidth > 1024);
     };
-    resizeHandler();
     window.addEventListener("resize", resizeHandler);
     return () => {
       window.removeEventListener("resize", resizeHandler);
     };
-  }, [isDesktopView]);
+  }, []);
 
   return (
     <div className="container-main">
@@ -43,10 +48,23 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <WhatIDo />
             <Career />
             <Work />
-            {isDesktopView && (
-              <Suspense fallback={<div>Loading....</div>}>
+            {isDesktopView ? (
+              <Suspense fallback={<div className="techstack" />}>
                 <TechStack />
               </Suspense>
+            ) : (
+              <div className="techstack techstack-mobile">
+                <div className="techstack-header">
+                  <h2>My Techstack</h2>
+                  <div className="techstack-tags" aria-label="Core Tech Stack">
+                    {coreStack.map((skill) => (
+                      <span key={skill} className="techstack-tag">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
             )}
             <Contact />
           </div>

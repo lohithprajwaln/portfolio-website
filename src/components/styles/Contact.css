@@ -9,6 +9,18 @@
   text-transform: uppercase;
   margin: 0;
 }
+.contact-cta {
+  max-width: 720px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #d6d2dd;
+  margin: 16px 0 36px;
+  font-weight: 300;
+}
+.contact-cta a {
+  color: var(--accentColor);
+  text-decoration: underline;
+}
 .contact-flex {
   display: flex;
   justify-content: space-between;
@@ -85,6 +97,10 @@ a.contact-social {
   .contact-section {
     margin-top: 50px;
     padding-bottom: 50px;
+  }
+  .contact-cta {
+    font-size: 14px;
+    margin: 12px 0 24px;
   }
   .contact-container {
     width: calc(100% - 25px);

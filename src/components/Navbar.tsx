@@ -1,56 +1,75 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
-import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
 import "./styles/Navbar.css";
 
-gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
-export let smoother: ScrollSmoother;
+gsap.registerPlugin(ScrollTrigger);
+
+export const smoother = {
+  paused(isPaused: boolean) {
+    document.body.style.overflow = isPaused ? "hidden" : "";
+    document.body.style.overflowY = isPaused ? "hidden" : "auto";
+  },
+  scrollTop(pos: number) {
+    window.scrollTo({ top: pos });
+  },
+  scrollTo(selector: string | null) {
+    if (!selector) return;
+    const el = document.querySelector(selector);
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+  },
+};
 
 const Navbar = () => {
-  useEffect(() => {
-    smoother = ScrollSmoother.create({
-      wrapper: "#smooth-wrapper",
-      content: "#smooth-content",
-      smooth: 1.7,
-      speed: 1.7,
-      effects: true,
-      autoResize: true,
-      ignoreMobileResize: true,
-    });
-
+  useLayoutEffect(() => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    let links = document.querySelectorAll(".header ul a");
+    const links = document.querySelectorAll(".header ul a");
+    const linkHandlers: Array<{
+      el: HTMLAnchorElement;
+      fn: (e: Event) => void;
+    }> = [];
     links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
+      const element = elem as HTMLAnchorElement;
+      const fn = (e: Event) => {
         if (window.innerWidth > 1024) {
           e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
+          const target = e.currentTarget as HTMLAnchorElement;
+          const section = target.getAttribute("data-href");
+          smoother.scrollTo(section);
         }
+      };
+      element.addEventListener("click", fn);
+      linkHandlers.push({ el: element, fn });
+    });
+
+    const onResize = () => {
+      ScrollTrigger.refresh(true);
+    };
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      window.removeEventListener("resize", onResize);
+      linkHandlers.forEach(({ el, fn }) => {
+        el.removeEventListener("click", fn);
       });
-    });
-    window.addEventListener("resize", () => {
-      ScrollSmoother.refresh(true);
-    });
+    };
   }, []);
+
   return (
     <>
       <div className="header">
-        <a href="/#" className="navbar-title" data-cursor="disable">
-          Logo
+        <a href="#landingDiv" className="navbar-title" data-cursor="disable">
+          LN
         </a>
         <a
-          href="mailto:example@mail.com"
+          href="mailto:prajwallohithn@gmail.com"
           className="navbar-connect"
           data-cursor="disable"
         >
-          example@mail.com
+          prajwallohithn@gmail.com
         </a>
         <ul>
           <li>
