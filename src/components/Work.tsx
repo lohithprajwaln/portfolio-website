@@ -51,12 +51,17 @@ const Work = () => {
       if (!box.length || !container || !box[0].parentElement) return 0;
       const rectLeft = container.getBoundingClientRect().left;
       const rect = box[0].getBoundingClientRect();
+      const parentStyles = window.getComputedStyle(box[0].parentElement);
+      const gap = parseFloat(parentStyles.columnGap || parentStyles.gap) || 0;
       const parentWidth = box[0].parentElement.getBoundingClientRect().width;
       const padding =
         parseInt(window.getComputedStyle(box[0]).padding, 10) / 2 || 0;
       return Math.max(
         0,
-        rect.width * box.length - (rectLeft + parentWidth) + padding
+        rect.width * box.length +
+          gap * Math.max(0, box.length - 1) -
+          (rectLeft + parentWidth) +
+          padding
       );
     }
 

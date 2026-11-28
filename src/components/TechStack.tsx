@@ -210,7 +210,7 @@ const TechStack = () => {
             quality="performance"
             aoSamples={6}
             denoiseSamples={2}
-            color="#0f002c"
+            color="#1c1200"
             aoRadius={2}
             intensity={1.15}
           />

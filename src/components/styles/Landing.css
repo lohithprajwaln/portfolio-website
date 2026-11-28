@@ -21,8 +21,8 @@
   height: 420px;
   background: radial-gradient(
     circle,
-    rgba(251, 141, 255, 0.55) 0%,
-    rgba(84, 0, 255, 0.38) 45%,
+    rgba(255, 217, 125, 0.52) 0%,
+    rgba(212, 148, 28, 0.34) 45%,
     transparent 72%
   );
   border-radius: 50%;
@@ -56,8 +56,8 @@
   height: 420px;
   background: radial-gradient(
     circle,
-    rgba(251, 141, 255, 0.5) 0%,
-    rgba(84, 0, 255, 0.35) 45%,
+    rgba(255, 217, 125, 0.48) 0%,
+    rgba(196, 130, 18, 0.32) 45%,
     transparent 72%
   );
   border-radius: 50%;
@@ -83,8 +83,8 @@
   z-index: 1;
   background: radial-gradient(
     circle,
-    rgba(245, 155, 248, 0.55) 0%,
-    rgba(85, 0, 255, 0.35) 45%,
+    rgba(255, 221, 138, 0.56) 0%,
+    rgba(204, 138, 20, 0.36) 45%,
     transparent 70%
   );
   border-radius: 50%;
@@ -123,16 +123,16 @@
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid rgba(194, 164, 255, 0.55);
-  box-shadow: 0 0 35px rgba(194, 164, 255, 0.28),
-    0 0 80px rgba(85, 0, 255, 0.35);
+  border: 2px solid rgba(245, 200, 92, 0.62);
+  box-shadow: 0 0 38px rgba(245, 200, 92, 0.32),
+    0 0 85px rgba(204, 138, 20, 0.35);
   background-color: var(--backgroundColor);
   transition: transform 0.18s ease-out, box-shadow 0.3s ease;
   will-change: transform;
 }
 .profile-circle-frame:hover {
-  box-shadow: 0 0 45px rgba(194, 164, 255, 0.45),
-    0 0 95px rgba(85, 0, 255, 0.5);
+  box-shadow: 0 0 50px rgba(255, 217, 125, 0.5),
+    0 0 100px rgba(212, 148, 28, 0.5);
 }
 .profile-img {
   position: absolute;
@@ -218,11 +218,11 @@
 
 .landing-intro h1 {
   margin: 0;
-  letter-spacing: 2px;
+  letter-spacing: -0.02em;
   font-size: 28px;
   line-height: 28px;
-  font-weight: 500;
-  font-family: "Geist", sans-serif;
+  font-weight: 600;
+  font-family: var(--font-apple);
 }
 
 /* .landing-intro h1 span {
@@ -249,7 +249,7 @@
 .landing-info h2 {
   margin: 0;
   margin-top: -10px;
-  font-family: "Geist", sans-serif;
+  font-family: var(--font-apple);
   font-weight: 600;
   font-size: 32px;
   line-height: 40px;
@@ -258,18 +258,18 @@
   justify-content: center;
   flex-wrap: nowrap;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: -0.01em;
 }
 .landing-h2-info-1 {
   position: absolute;
   top: 0;
 }
 h2.landing-info-h2 {
-  color: #c481ff;
+  color: #ffd36e;
   font-size: 42px;
   width: auto;
   margin: 0;
-  font-family: "Geist", sans-serif;
+  font-family: var(--font-apple);
   font-weight: 600;
   position: relative;
 }
