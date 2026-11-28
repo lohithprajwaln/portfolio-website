@@ -1,14 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap");
+
 :root {
-  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-    "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
-  font-family: var(--font-apple);
+  --font-display: "Syne", -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+    "SF Pro Text", system-ui, sans-serif;
+  font-family: var(--font-body);
 
   font-optical-sizing: auto;
   font-style: normal;
   line-height: 1.5;
   scroll-behavior: smooth;
   color-scheme: light dark;
-  color: #f4f0e8;
+  color: #f6f1ed;
   background-color: var(--backgroundColor);
 
   font-synthesis: none;
@@ -18,9 +22,9 @@
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
-  --accentColor: #f5c85c;
-  --accentGlow: #ffd97d;
-  --backgroundColor: #0b0a08;
+  --accentColor: #ff7847;
+  --accentGlow: #ff9e6d;
+  --backgroundColor: #0c0908;
   --vh: 100vh;
   --vh: 100svh;
 }
@@ -30,7 +34,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-apple);
+  font-family: var(--font-display);
   letter-spacing: -0.02em;
 }
 body {
@@ -138,10 +142,10 @@ body {
   letter-spacing: 0.4px;
   padding: 5px 14px;
   border-radius: 999px;
-  background-color: rgba(11, 10, 8, 0.78);
-  border: 1px solid rgba(245, 200, 92, 0.42);
-  box-shadow: 0 0 18px rgba(245, 200, 92, 0.14);
-  color: #f5f1e8;
+  background-color: rgba(12, 9, 8, 0.78);
+  border: 1px solid rgba(255, 120, 71, 0.45);
+  box-shadow: 0 0 18px rgba(255, 102, 56, 0.16);
+  color: #f6f1ed;
 }
 
 @media screen and (min-width: 768px) {

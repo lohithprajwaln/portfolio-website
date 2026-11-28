@@ -212,11 +212,11 @@
   overflow: hidden;
 }
 .what-content-in h5 {
-  font-weight: 400;
-  opacity: 0.55;
+  font-weight: 500;
+  opacity: 0.6;
   font-size: 12px;
   letter-spacing: 0.04em;
-  font-family: var(--font-apple);
+  font-family: var(--font-body);
   margin-bottom: 5px;
 }
 @keyframes whatBorders {
@@ -339,8 +339,8 @@
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     overflow: hidden;
-    border: 2px solid rgba(245, 200, 92, 0.6);
-    box-shadow: 0 0 30px rgba(245, 200, 92, 0.28);
+    border: 2px solid rgba(255, 120, 71, 0.62);
+    box-shadow: 0 0 30px rgba(255, 102, 56, 0.3);
   }
   .what-mobile-profile img {
     width: 100%;
