@@ -7,7 +7,7 @@ export function initialFX() {
   smoother.paused(false);
   document.getElementsByTagName("main")[0].classList.add("main-active");
   gsap.to("body", {
-    backgroundColor: "#0c0908",
+    backgroundColor: "#0d0706",
     duration: 0.5,
     delay: 1,
   });

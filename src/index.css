@@ -22,9 +22,9 @@
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
-  --accentColor: #ff7847;
-  --accentGlow: #ff9e6d;
-  --backgroundColor: #0c0908;
+  --accentColor: #ff5a26;
+  --accentGlow: #ff7e47;
+  --backgroundColor: #0d0706;
   --vh: 100vh;
   --vh: 100svh;
 }
@@ -142,9 +142,9 @@ body {
   letter-spacing: 0.4px;
   padding: 5px 14px;
   border-radius: 999px;
-  background-color: rgba(12, 9, 8, 0.78);
-  border: 1px solid rgba(255, 120, 71, 0.45);
-  box-shadow: 0 0 18px rgba(255, 102, 56, 0.16);
+  background-color: rgba(18, 8, 6, 0.82);
+  border: 1px solid rgba(255, 90, 38, 0.55);
+  box-shadow: 0 0 20px rgba(255, 64, 16, 0.24);
   color: #f6f1ed;
 }
 

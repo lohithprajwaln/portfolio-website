@@ -16,8 +16,8 @@
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid rgba(255, 120, 71, 0.62);
-  box-shadow: 0 0 30px rgba(255, 102, 56, 0.3);
+  border: 2px solid rgba(255, 94, 38, 0.78);
+  box-shadow: 0 0 34px rgba(255, 72, 24, 0.42);
 }
 .about-mobile-profile img {
   width: 100%;

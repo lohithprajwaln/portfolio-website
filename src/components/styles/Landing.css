@@ -17,16 +17,16 @@
   left: 0%;
   z-index: 15;
   position: fixed;
-  width: 420px;
-  height: 420px;
+  width: 560px;
+  height: 560px;
   background: radial-gradient(
     circle,
-    rgba(255, 134, 82, 0.56) 0%,
-    rgba(217, 56, 26, 0.36) 45%,
+    rgba(255, 90, 31, 0.72) 0%,
+    rgba(255, 46, 0, 0.42) 45%,
     transparent 72%
   );
   border-radius: 50%;
-  transform: translate(-55%, -55%);
+  transform: translate(-45%, -45%);
   pointer-events: none;
 }
 .nav-fade {
@@ -48,16 +48,16 @@
 .landing-circle2 {
   top: 50%;
   right: 0%;
-  transform: translate(55%, -50%);
+  transform: translate(45%, -50%);
   z-index: 9;
   position: fixed;
   display: none;
-  width: 420px;
-  height: 420px;
+  width: 560px;
+  height: 560px;
   background: radial-gradient(
     circle,
-    rgba(255, 126, 74, 0.5) 0%,
-    rgba(209, 52, 24, 0.34) 45%,
+    rgba(255, 98, 36, 0.65) 0%,
+    rgba(235, 42, 0, 0.38) 45%,
     transparent 72%
   );
   border-radius: 50%;
@@ -78,20 +78,20 @@
 }
 .character-rim {
   position: absolute;
-  width: 520px;
-  height: 520px;
+  width: 620px;
+  height: 620px;
   z-index: 1;
   background: radial-gradient(
     circle,
-    rgba(255, 138, 88, 0.58) 0%,
-    rgba(214, 54, 24, 0.38) 45%,
+    rgba(255, 102, 36, 0.78) 0%,
+    rgba(255, 42, 0, 0.45) 45%,
     transparent 70%
   );
   border-radius: 50%;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) scale(1.1);
-  opacity: 0.85;
+  opacity: 1;
   pointer-events: none;
 }
 .character-model {
@@ -123,16 +123,16 @@
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid rgba(255, 120, 71, 0.65);
-  box-shadow: 0 0 38px rgba(255, 120, 71, 0.34),
-    0 0 85px rgba(214, 54, 24, 0.38);
+  border: 2px solid rgba(255, 94, 38, 0.8);
+  box-shadow: 0 0 42px rgba(255, 84, 30, 0.48),
+    0 0 95px rgba(255, 38, 0, 0.45);
   background-color: var(--backgroundColor);
   transition: transform 0.18s ease-out, box-shadow 0.3s ease;
   will-change: transform;
 }
 .profile-circle-frame:hover {
-  box-shadow: 0 0 50px rgba(255, 148, 102, 0.52),
-    0 0 100px rgba(217, 56, 26, 0.52);
+  box-shadow: 0 0 56px rgba(255, 110, 48, 0.65),
+    0 0 115px rgba(255, 46, 0, 0.58);
 }
 .profile-img {
   position: absolute;
@@ -265,7 +265,7 @@
   top: 0;
 }
 h2.landing-info-h2 {
-  color: #ff8c5a;
+  color: #ff6a33;
   font-size: 42px;
   width: auto;
   margin: 0;

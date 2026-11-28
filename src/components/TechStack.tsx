@@ -180,14 +180,18 @@ const TechStack = () => {
         onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
         className="tech-canvas"
       >
-        <ambientLight intensity={1} />
+        <ambientLight intensity={0.9} color="#ffe6db" />
         <spotLight
           position={[20, 20, 25]}
           penumbra={1}
           angle={0.2}
-          color="white"
+          color="#ffaa80"
         />
-        <directionalLight position={[0, 5, -4]} intensity={2} />
+        <directionalLight
+          position={[0, 5, -4]}
+          intensity={2.2}
+          color="#ff5e2b"
+        />
         <Physics gravity={[0, 0, 0]} paused={!isActive}>
           <Pointer isActive={isActive} />
           {spheres.map((props, i) => (
@@ -201,7 +205,7 @@ const TechStack = () => {
         </Physics>
         <Environment
           files={`${BASE}models/char_enviorment.hdr`}
-          environmentIntensity={0.5}
+          environmentIntensity={0.22}
           environmentRotation={[0, 4, 2]}
         />
         <EffectComposer enableNormalPass={false} multisampling={0}>
@@ -210,7 +214,7 @@ const TechStack = () => {
             quality="performance"
             aoSamples={6}
             denoiseSamples={2}
-            color="#210802"
+            color="#2e0600"
             aoRadius={2}
             intensity={1.15}
           />

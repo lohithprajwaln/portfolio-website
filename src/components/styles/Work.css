@@ -37,15 +37,15 @@
   flex-direction: column;
   width: 480px;
   box-sizing: border-box;
-  border: 1px solid rgba(255, 120, 71, 0.26);
+  border: 1px solid rgba(255, 90, 38, 0.36);
   border-radius: 40px;
   background: radial-gradient(
     circle at 50% 85%,
-    rgba(255, 102, 56, 0.11),
-    rgba(20, 14, 12, 0.88) 72%
+    rgba(255, 72, 24, 0.18),
+    rgba(22, 11, 8, 0.9) 72%
   );
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45),
-    inset 0 0 24px rgba(255, 120, 71, 0.05);
+    inset 0 0 28px rgba(255, 72, 24, 0.08);
   flex-shrink: 0;
   gap: 24px;
   justify-content: space-between;
@@ -131,14 +131,14 @@
   height: 240px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid rgba(255, 120, 71, 0.55);
-  box-shadow: 0 0 32px rgba(255, 102, 56, 0.24);
+  border: 2px solid rgba(255, 90, 38, 0.72);
+  box-shadow: 0 0 36px rgba(255, 68, 20, 0.36);
   flex-shrink: 0;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .work-image-in:hover {
   border-color: var(--accentColor);
-  box-shadow: 0 0 42px rgba(255, 102, 56, 0.38);
+  box-shadow: 0 0 46px rgba(255, 68, 20, 0.52);
 }
 .work-link {
   position: absolute;
